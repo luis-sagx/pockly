@@ -31,5 +31,5 @@ Move the public text tools into the landing Angular application under `/text/...
 ## Progress
 
 - Explored the existing apps. The landing app owns marketing routes and shell. Text has four tools with bilingual routes. The components depend on text-local content and translation configuration, so the migration needs to carry those dependencies or move them into shared code.
-- Work unit committed after verification. Engram mirror unavailable in this runtime and remains pending sync.
+- Work unit commit `ee2b6b0` contains the verified migration. Delivery follows the existing feature branch's single-PR strategy, with no PR created. Engram mirror unavailable in this runtime and remains pending sync.
 - Next step: publish through the user's normal Vercel workflow after reviewing the production deployment. No Vercel deployment or domain changes were made here.

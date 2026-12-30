@@ -11,3 +11,4 @@ TDD off (existing Flow task record). Browser runner: Playwright in `productivity
 The template diff exceeds the forecast because the existing controls sit inside new library and editor branches. Deliver this behavior as one work unit. Next step: preview the update using the Flow project.
 
 Verified work unit: `8d5e89a`.
+Prepared workflow follow-up: `ea8c751`.

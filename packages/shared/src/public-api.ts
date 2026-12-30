@@ -13,3 +13,8 @@ export type { PageMeta, SeoConfig } from './lib/services/seo.service';
 
 export { LanguageService, POCKLY_TRANSLATIONS } from './lib/services/language.service';
 export type { Language, LanguageOption } from './lib/services/language.service';
+
+// Tool transformations
+export { convertTextCase } from './lib/transforms/text';
+export type { TextCase } from './lib/transforms/text';
+export { formatJson, minifyJson } from './lib/transforms/json';

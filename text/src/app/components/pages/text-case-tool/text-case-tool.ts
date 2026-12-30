@@ -1,5 +1,5 @@
 import { Component, inject, computed } from '@angular/core';
-import { OutputBox, InputBox, LanguageService, ToolContent } from '@pockly/shared';
+import { OutputBox, InputBox, LanguageService, ToolContent, convertTextCase } from '@pockly/shared';
 import { TOOL_CONTENT } from '../../../config/tool-content';
 import type { Translations } from '../../../translations';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
@@ -36,16 +36,16 @@ export class TextCaseTool {
   hasError = false;
 
   toUpper() {
-    if (this.verifyInput()) this.outputText = this.inputText.toUpperCase();
+    if (this.verifyInput()) this.outputText = convertTextCase(this.inputText, 'uppercase');
   }
 
   toLower() {
-    if (this.verifyInput()) this.outputText = this.inputText.toLowerCase();
+    if (this.verifyInput()) this.outputText = convertTextCase(this.inputText, 'lowercase');
   }
 
   toCapital() {
     if (this.verifyInput()) {
-      this.outputText = this.inputText.toLowerCase().replace(/(?:^|\s)\S/g, (a) => a.toUpperCase());
+      this.outputText = convertTextCase(this.inputText, 'title');
     }
   }
 

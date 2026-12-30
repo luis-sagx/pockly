@@ -20,13 +20,7 @@ export function validateInputSize(input: string): string | null {
   return null;
 }
 
-export function formatJson(jsonStr: string): string {
-  return JSON.stringify(JSON.parse(jsonStr), null, 2);
-}
-
-export function minifyJson(jsonStr: string): string {
-  return JSON.stringify(JSON.parse(jsonStr));
-}
+export { formatJson, minifyJson } from '@pockly/shared';
 
 export function sortJsonKeys(jsonStr: string): string {
   const obj = JSON.parse(jsonStr);

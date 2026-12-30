@@ -11,8 +11,8 @@ export const textSeoConfig: SeoConfig = {
     '': {
       title: 'Text Tools - Free Online Text Utilities',
       description:
-        'Free online text tools: word counter, text case converter, diff checker, password generator, and quick notes. No installation required.',
-      keywords: 'text tools, word counter, text case, diff checker, password generator, quick notes',
+        'Free online text tools: word counter, text case converter, diff checker and password generator. No installation required.',
+      keywords: 'text tools, word counter, text case, diff checker, password generator',
       ogImage: OG_IMAGE,
       canonicalUrl: BASE_URL,
     },
@@ -48,21 +48,6 @@ export const textSeoConfig: SeoConfig = {
       ogImage: OG_IMAGE,
       canonicalUrl: `${BASE_URL}/password-generator`,
     },
-    'quick-notes': {
-      title: 'Quick Notes - Free Online Notepad',
-      description:
-        'Free online notepad. Save notes instantly. No login required. Access from any device. Sync with Supabase.',
-      keywords: 'quick notes, online notepad, text notes',
-      ogImage: OG_IMAGE,
-      canonicalUrl: `${BASE_URL}/quick-notes`,
-    },
-    'sign-in': {
-      title: 'Sign In - Text Tools',
-      description: 'Sign in to Text Tools to sync your notes and settings across devices.',
-      noindex: true,
-      ogImage: OG_IMAGE,
-      canonicalUrl: `${BASE_URL}/sign-in`,
-    },
   '404': {
     title: 'Page Not Found - Pockly Text Tools',
     description: 'The page you are looking for does not exist.',
@@ -71,7 +56,7 @@ export const textSeoConfig: SeoConfig = {
   // Spanish pages (/es/...)
   'es': {
     title: 'Herramientas de Texto Online Gratis',
-    description: 'Herramientas de texto online gratis: contador de palabras, conversor de mayúsculas, comparador de textos, generador de contraseñas y notas rápidas.',
+    description: 'Herramientas de texto online gratis: contador de palabras, conversor de mayúsculas, comparador de textos y generador de contraseñas.',
     keywords: 'herramientas de texto, contador de palabras, comparador de textos, generador de contraseñas',
     ogImage: OG_IMAGE,
     canonicalUrl: `${BASE_URL}/es`,
@@ -103,18 +88,6 @@ export const textSeoConfig: SeoConfig = {
     keywords: 'generador de contraseñas, contraseña segura, contraseña aleatoria',
     ogImage: OG_IMAGE,
     canonicalUrl: `${BASE_URL}/es/password-generator`,
-  },
-  'es/quick-notes': {
-    title: 'Notas Rápidas - Bloc de Notas Online Gratis',
-    description: 'Bloc de notas online gratis. Guarda notas al instante. Sin registro. Accede desde cualquier dispositivo.',
-    keywords: 'notas rapidas, bloc de notas online, notas de texto',
-    ogImage: OG_IMAGE,
-    canonicalUrl: `${BASE_URL}/es/quick-notes`,
-  },
-  'es/sign-in': {
-    title: 'Iniciar Sesión - Text Tools',
-    description: 'Inicia sesión en Text Tools para sincronizar tus notas y ajustes entre dispositivos.',
-    noindex: true,
   },
   'es/404': {
     title: 'Página No Encontrada - Pockly Text Tools',

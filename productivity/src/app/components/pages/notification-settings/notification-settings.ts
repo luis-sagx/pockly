@@ -1,60 +1,57 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NotificationPreferences } from '../../../models/notification.model';
+import { LanguageService } from '@pockly/shared';
+import type { NotificationPreferences } from '../../../models/notification.model';
 import { NotificationService } from '../../../services/notification.service';
-import { SupabaseService } from '../../../services/supabase.service';
 
-const TIMEZONES: string[] = (Intl as any).supportedValuesOf?.('timeZone') ?? [];
+const copy = {
+  en: {
+    back: '← Home',
+    title: 'Notifications',
+    description: 'Show reminders in Flow while you use it. These preferences stay on this device.',
+    save: 'Save preferences',
+    saved: 'Preferences saved.',
+    error: 'This browser could not save your preferences.',
+    habitReminderOn: 'Habits to complete today',
+    taskReminderOn: 'Tasks planned for today',
+    streakAlertOn: 'Habits with a streak at risk',
+  },
+  es: {
+    back: '← Inicio',
+    title: 'Notificaciones',
+    description: 'Muestra recordatorios mientras usas Flow. Estas preferencias se guardan en este dispositivo.',
+    save: 'Guardar preferencias',
+    saved: 'Preferencias guardadas.',
+    error: 'El navegador no pudo guardar tus preferencias.',
+    habitReminderOn: 'Hábitos pendientes de hoy',
+    taskReminderOn: 'Tareas planificadas para hoy',
+    streakAlertOn: 'Hábitos con una racha en riesgo',
+  },
+};
 
 @Component({
   selector: 'app-notification-settings',
-  standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './notification-settings.html',
   styleUrl: './notification-settings.css',
 })
-export class NotificationSettings implements OnInit {
-  private notificationService = inject(NotificationService);
-  private supabase = inject(SupabaseService);
-
-  isLoggedIn = this.supabase.isLoggedIn;
-  pushPermission = this.notificationService.pushPermission;
-  isSaving = signal(false);
-  saveSuccess = signal(false);
-
-  timezones = TIMEZONES;
-  prefs: NotificationPreferences = { ...this.notificationService.preferences() };
-
-  readonly toggleItems = [
-    { key: 'habitReminderOn' as const, label: 'Daily habit reminder', desc: 'Reminds you to complete your habits' },
-    { key: 'taskReminderOn' as const, label: 'Task reminder', desc: 'Alerts when you have tasks for today' },
-    { key: 'streakAlertOn' as const, label: 'Streak at risk', desc: 'Warns when a streak is about to break' },
+export class NotificationSettings {
+  private readonly notifications = inject(NotificationService);
+  private readonly language = inject(LanguageService);
+  protected readonly labels = computed(() => copy[this.language.language()]);
+  protected readonly home = computed(() => this.language.language() === 'es' ? '/es' : '/');
+  protected readonly prefs = signal({ ...this.notifications.preferences() });
+  protected readonly saved = signal<boolean | null>(null);
+  protected readonly keys: (keyof NotificationPreferences)[] = [
+    'habitReminderOn', 'taskReminderOn', 'streakAlertOn',
   ];
 
-  ngOnInit() {
-    this.prefs = { ...this.notificationService.preferences() };
+  protected toggle(key: keyof NotificationPreferences): void {
+    this.prefs.update((prefs) => ({ ...prefs, [key]: !prefs[key] }));
+    this.saved.set(null);
   }
 
-  togglePref(key: 'habitReminderOn' | 'taskReminderOn' | 'streakAlertOn' | 'pushEnabled') {
-    this.prefs = { ...this.prefs, [key]: !this.prefs[key] };
-  }
-
-  async save() {
-    this.isSaving.set(true);
-    await this.notificationService.savePreferences({ ...this.prefs });
-    this.isSaving.set(false);
-    this.saveSuccess.set(true);
-    setTimeout(() => this.saveSuccess.set(false), 2000);
-  }
-
-  async enablePush() {
-    await this.notificationService.enablePush();
-    this.prefs = { ...this.prefs, pushEnabled: this.pushPermission() === 'granted' };
-  }
-
-  async disablePush() {
-    await this.notificationService.disablePush();
-    this.prefs = { ...this.prefs, pushEnabled: false };
+  protected save(): void {
+    this.saved.set(this.notifications.savePreferences(this.prefs()));
   }
 }

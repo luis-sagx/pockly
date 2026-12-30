@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "node productivity/scripts/amplify-flow.mjs dev"
+  },
   "dependencies": {
     "cropperjs": "^2.1.1"
   },

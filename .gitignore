@@ -20,6 +20,9 @@ logs/
 .env
 .env.local
 .env.*.local
+amplify.local.json
+.secrets/
+/productivity/public/amplify-config.json
 
 # =========================
 # Angular specific

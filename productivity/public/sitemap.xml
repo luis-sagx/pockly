@@ -56,4 +56,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://flow.pockly.uk/es/scratchpad"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flow.pockly.uk/scratchpad"/>
   </url>
+  <url>
+    <loc>https://flow.pockly.uk/automations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flow.pockly.uk/automations"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flow.pockly.uk/es/automations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flow.pockly.uk/automations"/>
+  </url>
+  <url>
+    <loc>https://flow.pockly.uk/es/automations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flow.pockly.uk/automations"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flow.pockly.uk/es/automations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flow.pockly.uk/automations"/>
+  </url>
 </urlset>

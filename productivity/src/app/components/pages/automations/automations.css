@@ -1,0 +1,8 @@
+.heading { @apply text-xl font-bold text-olive-deep; }
+.control { @apply block min-w-0 text-sm font-semibold; }
+.control .field { @apply mt-1 font-normal; }
+.workflow-name { @apply block text-left font-semibold text-olive-deep break-all hover:underline; }
+.workflow-name[aria-current='true'] { @apply underline; }
+.underlined { @apply underline underline-offset-2 text-olive-deep; }
+button:disabled { @apply opacity-50 cursor-not-allowed; }
+button:focus-visible, a:focus-visible, summary:focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-600; }

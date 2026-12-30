@@ -7,7 +7,7 @@
     </div>
   </section>
   <div class="flex flex-wrap justify-center gap-2">
-    @for (tab of [{ id: 'all', label: t().allTools }, { id: 'daily', label: t().dailyPlanning }, { id: 'routines', label: t().routines }, { id: 'capture', label: t().capture }]; track tab.id) {
+    @for (tab of [{ id: 'all', label: t().allTools }, { id: 'daily', label: t().dailyPlanning }, { id: 'routines', label: t().routines }, { id: 'capture', label: t().capture }, { id: 'automation', label: t().navAutomations }]; track tab.id) {
       <button (click)="filter.set(tab.id)" class="px-4 py-2 text-sm font-semibold rounded-lg transition" [class.bg-olive-deep]="filter() === tab.id" [class.text-white]="filter() === tab.id" [class.bg-olive-lightSage]="filter() !== tab.id" [class.text-olive-ink]="filter() !== tab.id">{{ tab.label }}</button>
     }
   </div>

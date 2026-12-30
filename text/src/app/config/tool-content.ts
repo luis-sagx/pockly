@@ -4,8 +4,7 @@ type ToolKey =
   | 'wordCount'
   | 'textCase'
   | 'diffChecker'
-  | 'passwordGenerator'
-  | 'quickNotes';
+  | 'passwordGenerator';
 
 export const TOOL_CONTENT: Record<Language, Record<ToolKey, ToolContentBlock>> = {
   en: {
@@ -141,39 +140,6 @@ export const TOOL_CONTENT: Record<Language, Record<ToolKey, ToolContentBlock>> =
         },
       ],
     },
-    quickNotes: {
-      aboutTitle: 'About Quick Notes',
-      about: [
-        'Quick Notes is a distraction-free notepad in your browser with automatic saving. Jot down ideas, to-dos, snippets, or meeting notes without opening a separate app — your notes are saved as you type and are still there when you come back.',
-        'By default notes are stored privately in your browser’s local storage, so they never leave your device. If you sign in with an optional account, notes sync securely so you can access them from any device.',
-      ],
-      howTitle: 'How to use it',
-      steps: [
-        'Start typing — your note is saved automatically as you write.',
-        'Create additional notes to keep topics separate.',
-        'Return anytime; your notes are right where you left them.',
-        'Optionally sign in to sync notes across your devices.',
-      ],
-      faqTitle: 'Frequently asked questions',
-      faqs: [
-        {
-          q: 'Where are my notes stored?',
-          a: 'Without an account, in your browser’s local storage on your device only. With an optional account, they are also stored encrypted-in-transit in a secure database so they can sync.',
-        },
-        {
-          q: 'Will I lose notes if I close the tab?',
-          a: 'No. Notes save automatically as you type and persist across sessions. Clearing your browser’s site data, however, deletes locally stored notes.',
-        },
-        {
-          q: 'Do I need an account?',
-          a: 'No. Notes work fully without signing up. An account is only needed if you want the same notes on multiple devices.',
-        },
-        {
-          q: 'Can I use it offline?',
-          a: 'Once the page is loaded, typing and local saving work without a connection; syncing to an account requires being online.',
-        },
-      ],
-    },
   },
   es: {
     wordCount: {
@@ -305,39 +271,6 @@ export const TOOL_CONTENT: Record<Language, Record<ToolKey, ToolContentBlock>> =
         {
           q: '¿Debo usar la misma contraseña en varios sitios?',
           a: 'Nunca. Si un sitio sufre una filtración, todas las cuentas que comparten esa contraseña quedan expuestas. Genera una contraseña única por cuenta y guárdalas en un gestor de contraseñas.',
-        },
-      ],
-    },
-    quickNotes: {
-      aboutTitle: 'Sobre las notas rápidas',
-      about: [
-        'Notas rápidas es un bloc de notas sin distracciones en tu navegador con guardado automático. Anota ideas, pendientes, fragmentos o apuntes de reuniones sin abrir otra aplicación: tus notas se guardan mientras escribes y siguen ahí cuando vuelves.',
-        'Por defecto las notas se guardan de forma privada en el almacenamiento local de tu navegador, así que nunca salen de tu dispositivo. Si inicias sesión con una cuenta opcional, las notas se sincronizan de forma segura para acceder desde cualquier dispositivo.',
-      ],
-      howTitle: 'Cómo se usa',
-      steps: [
-        'Empieza a escribir: tu nota se guarda automáticamente.',
-        'Crea notas adicionales para separar temas.',
-        'Vuelve cuando quieras; tus notas están donde las dejaste.',
-        'Opcionalmente inicia sesión para sincronizarlas entre dispositivos.',
-      ],
-      faqTitle: 'Preguntas frecuentes',
-      faqs: [
-        {
-          q: '¿Dónde se guardan mis notas?',
-          a: 'Sin cuenta, solo en el almacenamiento local de tu navegador. Con una cuenta opcional, también en una base de datos segura para poder sincronizarlas.',
-        },
-        {
-          q: '¿Pierdo las notas si cierro la pestaña?',
-          a: 'No. Las notas se guardan automáticamente mientras escribes y persisten entre sesiones. Eso sí, borrar los datos de sitio del navegador elimina las notas locales.',
-        },
-        {
-          q: '¿Necesito una cuenta?',
-          a: 'No. Las notas funcionan sin registro. La cuenta solo hace falta si quieres las mismas notas en varios dispositivos.',
-        },
-        {
-          q: '¿Puedo usarlas sin conexión?',
-          a: 'Con la página ya cargada, escribir y guardar localmente funciona sin conexión; sincronizar con la cuenta requiere estar en línea.',
         },
       ],
     },

@@ -5,12 +5,13 @@ import { faBolt } from '@fortawesome/free-solid-svg-icons';
 import { LanguageService, ToolContent } from '@pockly/shared';
 import { TOOL_CONTENT } from '../../../config/tool-content';
 import { HabitsService } from '../../../services/habits.service';
+import { ProductivitySync } from '../../ui/productivity-sync/productivity-sync';
 import { currentWeekDays, habitStats, weeklyHistory } from './habit.utils';
 import type { Translations } from '../../../translations';
 
 @Component({
   selector: 'app-habits',
-  imports: [FormsModule, FaIconComponent, ToolContent],
+  imports: [FormsModule, FaIconComponent, ToolContent, ProductivitySync],
   templateUrl: './habits.html',
   styleUrl: './habits.css',
 })

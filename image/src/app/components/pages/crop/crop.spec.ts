@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { POCKLY_TRANSLATIONS } from '@pockly/shared';
+import { POCKLY_SEO_CONFIG, POCKLY_TRANSLATIONS } from '@pockly/shared';
+import { provideRouter } from '@angular/router';
 import { Crop } from './crop';
 
 describe('Crop', () => {
@@ -10,7 +11,11 @@ describe('Crop', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Crop],
-      providers: [{ provide: POCKLY_TRANSLATIONS, useValue: {} }],
+      providers: [
+        provideRouter([]),
+        { provide: POCKLY_SEO_CONFIG, useValue: { baseUrl: '', ogImage: '', pageConfigs: {} } },
+        { provide: POCKLY_TRANSLATIONS, useValue: { en: {}, es: {} } },
+      ],
     }).compileComponents();
 
     TestBed.inject(FaIconLibrary);

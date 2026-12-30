@@ -17,6 +17,13 @@
       >
         {{ t().navHome }}
       </a>
+      @if (isTextArea) {
+        <a [routerLink]="textCategoryRoute" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().catTitleText }}</a>
+        <a [routerLink]="textRoute('word-count')" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_wordcount }}</a>
+        <a [routerLink]="textRoute('text-case')" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_case }}</a>
+        <a [routerLink]="textRoute('diff-checker')" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_diff }}</a>
+        <a [routerLink]="textRoute('password-generator')" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_password }}</a>
+      }
     </div>
 
     <!-- Hamburger button visible only on mobile -->
@@ -59,6 +66,13 @@
         >
           {{ t().navHome }}
         </a>
+        @if (isTextArea) {
+          <a [routerLink]="textCategoryRoute" (click)="closeMenu()" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().catTitleText }}</a>
+          <a [routerLink]="textRoute('word-count')" (click)="closeMenu()" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_wordcount }}</a>
+          <a [routerLink]="textRoute('text-case')" (click)="closeMenu()" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_case }}</a>
+          <a [routerLink]="textRoute('diff-checker')" (click)="closeMenu()" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_diff }}</a>
+          <a [routerLink]="textRoute('password-generator')" (click)="closeMenu()" class="px-3 py-2 font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">{{ t().linkLabel_text_password }}</a>
+        }
       </div>
     </div>
   }

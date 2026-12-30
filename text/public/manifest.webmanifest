@@ -1,7 +1,7 @@
 {
   "name": "Pockly Text Tools",
   "short_name": "Text Tools",
-  "description": "Free online text utilities — word counter, diff checker, password generator, and quick notes",
+  "description": "Free online text utilities — word counter, diff checker, and password generator",
   "theme_color": "#fdfdf8",
   "background_color": "#fdfdf8",
   "display": "standalone",

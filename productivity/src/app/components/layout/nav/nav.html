@@ -1,104 +1,46 @@
-<nav
-  class="fixed top-0 left-0 z-50 w-full border-b bg-olive-parchment/95 backdrop-blur-sm border-olive-border"
->
+<nav class="fixed top-0 left-0 z-50 w-full border-b bg-olive-parchment/95 backdrop-blur-sm border-olive-border">
   <div class="flex items-center justify-between px-4 py-2 mx-auto max-w-7xl">
-    <a class="flex items-center gap-3 group flex-shrink-0" routerLink="/">
-      <img src="logo.png" alt="logo" class="w-auto h-9 sm:h-12" />
+    <a class="flex items-center gap-3 group flex-shrink-0" [routerLink]="prefix() || '/'">
+      <img src="logo.png" alt="Flow" class="w-auto h-9 sm:h-12" />
     </a>
 
-    <div class="hidden md:flex items-center gap-1">
-      <a routerLink="/" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">
-        {{ t().navHome }}
+    <div class="hidden lg:flex items-center gap-1">
+      @for (link of links; track link.path) {
+        <a [routerLink]="prefix() + link.path" class="nav-link">{{ t()[link.key] }}</a>
+      }
+      <app-notification-bell />
+      <a [routerLink]="prefix() + '/account'" class="nav-link flex items-center gap-1.5">
+        <fa-icon [icon]="accountIcon" />
+        {{ t().navAccount }}
       </a>
-      <a routerLink="/board" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">
-        {{ t().navBoard }}
-      </a>
-      <a routerLink="/habits" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">
-        {{ t().navHabits }}
-      </a>
-      <a routerLink="/scratchpad" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream">
-        {{ t().navScratchpad }}
-      </a>
-      <app-notification-bell></app-notification-bell>
-
-      <div class="ml-3 pl-3 border-l border-olive-light/50">
-        @if (isLoggedIn()) {
-          <button
-            (click)="signOut()"
-            class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-olive-ink/70 hover:text-red-600 rounded-lg hover:bg-olive-cream transition"
-            title="Sign out"
-          >
-            <span class="max-w-[120px] truncate text-xs">
-              {{ displayName() }}
-            </span>
-            <fa-icon [icon]="['fas', 'sign-out-alt']" class="text-xs"></fa-icon>
-          </button>
-        } @else {
-          <a
-            routerLink="/sign-in"
-            class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-olive-ink hover:text-posthog-orange rounded-lg hover:bg-olive-cream transition"
-          >
-            <fa-icon [icon]="['fas', 'user-circle']"></fa-icon>
-            {{ t().signIn }}
-          </a>
-        }
-      </div>
     </div>
 
-    <div class="flex md:hidden items-center gap-2">
-      <app-notification-bell></app-notification-bell>
-
-      @if (isLoggedIn()) {
-        <button
-          (click)="signOut()"
-          class="flex items-center gap-1.5 px-2 py-1.5 text-sm font-semibold text-olive-ink hover:text-red-600 rounded-lg hover:bg-olive-cream transition"
-          title="Sign out"
-        >
-          <fa-icon [icon]="['fas', 'sign-out-alt']" class="text-xs"></fa-icon>
-        </button>
-      } @else {
-        <a
-          routerLink="/sign-in"
-          class="flex items-center gap-1.5 px-2 py-1.5 text-sm font-semibold text-olive-ink hover:text-posthog-orange rounded-lg hover:bg-olive-cream transition"
-        >
-          <fa-icon [icon]="['fas', 'user-circle']"></fa-icon>
-        </a>
-      }
-
-      <button
-        class="flex p-2 rounded text-olive-ink hover:bg-olive-cream"
-        (click)="toggleMenu()"
-        [attr.aria-expanded]="isMenuOpen()"
-        aria-label="Toggle menu"
-      >
-        @if (isMenuOpen()) {
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="flex lg:hidden items-center gap-2">
+      <app-notification-bell />
+      <a [routerLink]="prefix() + '/account'" class="nav-link" [attr.aria-label]="t().navAccount">
+        <fa-icon [icon]="accountIcon" />
+      </a>
+      <button type="button" class="flex p-2 rounded text-olive-ink hover:bg-olive-cream"
+        (click)="isMenuOpen.set(!isMenuOpen())" [attr.aria-expanded]="isMenuOpen()"
+        [attr.aria-controls]="isMenuOpen() ? 'flow-mobile-menu' : null" [attr.aria-label]="t().toggleMenu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          @if (isMenuOpen()) {
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        } @else {
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          } @else {
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        }
+          }
+        </svg>
       </button>
     </div>
   </div>
 
   @if (isMenuOpen()) {
-    <div class="md:hidden border-t border-olive-border bg-olive-parchment">
+    <div id="flow-mobile-menu" class="lg:hidden border-t border-olive-border bg-olive-parchment">
       <div class="flex flex-col px-4 py-2">
-        <a routerLink="/" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream" (click)="closeMenu()">
-          {{ t().navHome }}
-        </a>
-        <a routerLink="/board" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream" (click)="closeMenu()">
-          {{ t().navBoard }}
-        </a>
-        <a routerLink="/habits" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream" (click)="closeMenu()">
-          {{ t().navHabits }}
-        </a>
-        <a routerLink="/scratchpad" class="px-3 py-2 text-sm font-semibold transition-colors rounded text-olive-ink hover:text-posthog-orange font-body hover:bg-olive-cream" (click)="closeMenu()">
-          {{ t().navScratchpad }}
-        </a>
+        @for (link of links; track link.path) {
+          <a [routerLink]="prefix() + link.path" class="nav-link"
+            (click)="isMenuOpen.set(false)">{{ t()[link.key] }}</a>
+        }
       </div>
     </div>
   }

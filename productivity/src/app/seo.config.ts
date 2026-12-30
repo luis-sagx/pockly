@@ -39,12 +39,18 @@ export const productivitySeoConfig: SeoConfig = {
       ogImage: OG_IMAGE,
       canonicalUrl: `${BASE_URL}/scratchpad`,
     },
-    'sign-in': {
-      title: 'Sign In - Flow',
+    automations: {
+      title: 'Pockly Automations - Browser Workflow Builder',
+      description: 'Build and reuse workflows for text, JSON, and images. Process files in your browser.',
+      ogImage: OG_IMAGE,
+      canonicalUrl: `${BASE_URL}/automations`,
+    },
+    account: {
+      title: 'Pockly Account - Flow',
       description: 'Sign in to sync productivity tools.',
       noindex: true,
       ogImage: OG_IMAGE,
-      canonicalUrl: `${BASE_URL}/sign-in`,
+      canonicalUrl: `${BASE_URL}/account`,
     },
     '404': {
       title: 'Not Found - Flow',
@@ -87,7 +93,13 @@ export const productivitySeoConfig: SeoConfig = {
     ogImage: OG_IMAGE,
     canonicalUrl: `${BASE_URL}/es/scratchpad`,
   },
-  'es/sign-in': {
+  'es/automations': {
+    title: 'Pockly Automations - Constructor de flujos',
+    description: 'Crea flujos con texto, JSON o imágenes y procesa archivos en tu navegador.',
+    ogImage: OG_IMAGE,
+    canonicalUrl: `${BASE_URL}/es/automations`,
+  },
+  'es/account': {
     title: 'Iniciar Sesión - Flow',
     description: 'Inicia sesión para sincronizar tus herramientas de productividad.',
     noindex: true,

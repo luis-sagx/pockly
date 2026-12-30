@@ -1,5 +1,5 @@
 export interface Translations {
-  navHome: string; navBoard: string; navHabits: string; navScratchpad: string; signIn: string;
+  navHome: string; navBoard: string; navHabits: string; navScratchpad: string; navAutomations: string; navAccount: string; toggleMenu: string; automationDesc: string; signIn: string;
   languageLabel: string; freeOnlineTools: string; moreTools: string;
   heroTitle: string; heroSubtitle: string; allTools: string; dailyPlanning: string; routines: string; capture: string;
   board: string; boardDesc: string; habits: string; habitsDesc: string; scratchpad: string; scratchpadDesc: string;
@@ -15,7 +15,7 @@ export interface Translations {
 
 export const productivityTranslations: Record<string, Record<string, string>> = {
   en: {
-    navHome: 'Home', navBoard: 'Board', navHabits: 'Habits', navScratchpad: 'Scratchpad', signIn: 'Sign in',
+    navHome: 'Home', navBoard: 'Board', navHabits: 'Habits', navScratchpad: 'Scratchpad', navAutomations: 'Automations', navAccount: 'Account', toggleMenu: 'Toggle menu', automationDesc: 'Build and run reusable workflows for text, data, and images.', signIn: 'Sign in',
     languageLabel: 'Language', freeOnlineTools: 'Local-first tools to organize your day.', moreTools: 'More Pockly tools:',
     heroTitle: 'Your day, organized without the corporate project-board bloat',
     heroSubtitle: 'Plan one-off tasks, repeat daily habits, and capture loose thoughts. Everything works offline first in your browser.',
@@ -33,7 +33,7 @@ export const productivityTranslations: Record<string, Record<string, string>> = 
     notFoundTitle: 'Page not found', notFoundBody: 'That route does not exist in Flow.',
   },
   es: {
-    navHome: 'Inicio', navBoard: 'Tablero', navHabits: 'Hábitos', navScratchpad: 'Bloc rápido', signIn: 'Iniciar sesión',
+    navHome: 'Inicio', navBoard: 'Tablero', navHabits: 'Hábitos', navScratchpad: 'Bloc rápido', navAutomations: 'Automatizaciones', navAccount: 'Cuenta', toggleMenu: 'Abrir o cerrar menú', automationDesc: 'Crea y ejecuta flujos reutilizables con texto, datos e imágenes.', signIn: 'Iniciar sesión',
     languageLabel: 'Idioma', freeOnlineTools: 'Herramientas local-first para organizar tu día.', moreTools: 'Más herramientas Pockly:',
     heroTitle: 'Tu día organizado sin inflar esto como un tablero corporativo',
     heroSubtitle: 'Planificá tareas puntuales, repetí hábitos diarios y capturá ideas sueltas. Todo funciona offline primero en tu navegador.',

@@ -1,0 +1,162 @@
+<div class="mx-auto max-w-2xl space-y-5">
+  <header class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-semibold text-olive-deep">{{ copy().title }}</h1>
+      <p class="mt-2">{{ copy().intro }}</p>
+    </div>
+    @if (state() === 'ready' && user()) {
+      <button type="button" class="btn-secondary min-h-11 disabled:opacity-50"
+        [disabled]="busy()" (click)="signOut(false)">{{ copy().signOut }}</button>
+    }
+  </header>
+
+  @if (message(); as notice) {
+    <p class="rounded border px-4 py-3" [class.border-red-400]="failed()"
+      [attr.role]="failed() ? 'alert' : 'status'">{{ copy()[notice] }}</p>
+  }
+
+  @if (state() === 'disabled' || state() === 'unavailable') {
+    <section class="page-card space-y-4 p-5 sm:p-6">
+      <p>{{ state() === 'disabled' ? copy().disabled : copy().unavailable }}</p>
+      <a class="btn-secondary inline-block" [routerLink]="prefix() + '/automations'">{{ copy().localTools }}</a>
+      @if (state() === 'unavailable') {
+        <button type="button" class="btn-secondary ml-2" (click)="retry()">{{ copy().retry }}</button>
+      }
+    </section>
+  } @else if (state() === 'ready') {
+    @if (user(); as currentUser) {
+      <section class="page-card space-y-4 p-5 sm:p-6" aria-labelledby="account-profile">
+        <div>
+          <h2 id="account-profile" class="text-xl font-semibold text-olive-deep">{{ copy().profile }}</h2>
+          <p class="mt-1 break-words text-sm">{{ currentUser.email }}</p>
+        </div>
+        @if (accountSettings(); as settings) {
+          <form class="grid gap-4 sm:grid-cols-2" (ngSubmit)="saveProfile()">
+            <label class="block text-sm font-medium">
+              {{ copy().name }}
+              <input class="field mt-1" name="displayName" autocomplete="name" required maxlength="80"
+                [ngModel]="settings.displayName" (ngModelChange)="editSettings({ displayName: $event })" />
+            </label>
+            <label class="block text-sm font-medium">
+              {{ copy().preferredLanguage }}
+              <select class="field mt-1" name="accountLanguage" [ngModel]="settings.language"
+                (ngModelChange)="editSettings({ language: $event })">
+                <option value="en" lang="en">English</option>
+                <option value="es" lang="es">Español</option>
+              </select>
+            </label>
+            <button class="btn-primary justify-self-start disabled:opacity-50 sm:col-span-2"
+              type="submit" [disabled]="busy() || !settings.displayName.trim()">{{ copy().save }}</button>
+          </form>
+        } @else if (!loadingProfile()) {
+          <button type="button" class="btn-secondary" (click)="retryProfile()">{{ copy().retry }}</button>
+        }
+      </section>
+
+      @if (accountSettings(); as settings) {
+        <section class="space-y-3 border-t border-olive-border pt-5" aria-labelledby="favorite-tools">
+          <h2 id="favorite-tools" class="text-xl font-semibold text-olive-deep">{{ copy().favorites }}</h2>
+          <ul class="grid gap-x-4 sm:grid-cols-2">
+            @for (tool of favoriteTools; track tool.id) {
+              <li class="flex min-h-10 items-center gap-2">
+                <input type="checkbox" class="size-4 shrink-0 accent-olive-deep" [id]="'favorite-' + tool.id"
+                  [checked]="settings.favorites.includes(tool.id)" [disabled]="busy()"
+                  (change)="setFavorite(tool.id, $any($event.target).checked)" />
+                <label class="cursor-pointer py-2" [for]="'favorite-' + tool.id">{{ tool.labels[language.language()] }}</label>
+                @if (settings.favorites.includes(tool.id)) {
+                  <a class="inline-flex shrink-0 items-center p-1" [href]="(tool.origin ?? '') + prefix() + '/' + tool.id"
+                    [attr.aria-label]="tool.labels[language.language()]">
+                    <svg aria-hidden="true" class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 11 11 5M5 5h6v6" />
+                    </svg>
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="space-y-3 border-t border-olive-border pt-5" aria-labelledby="account-workflows">
+        <h2 id="account-workflows" class="text-xl font-semibold text-olive-deep">{{ copy().workflows }}</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="btn-primary disabled:opacity-50" [disabled]="busy()" (click)="sync()">{{ copy().sync }}</button>
+          <button type="button" class="btn-secondary disabled:opacity-50" [disabled]="busy()" (click)="sync(true)">{{ copy().import }}</button>
+        </div>
+        <a class="inline-block text-sm underline underline-offset-2" [routerLink]="prefix() + '/automations'">{{ copy().openBuilder }}</a>
+      </section>
+
+      <section class="space-y-3 border-t border-olive-border pt-5" aria-labelledby="account-sessions">
+        <h2 id="account-sessions" class="text-xl font-semibold text-olive-deep">{{ copy().sessions }}</h2>
+        <button type="button" class="btn-secondary disabled:opacity-50"
+          [disabled]="busy()" (click)="signOut(true)">{{ copy().signOutAll }}</button>
+      </section>
+
+      <details class="rounded-lg border border-olive-border">
+        <summary class="cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold text-olive-deep
+          hover:bg-olive-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+          {{ copy().accountDeletion }}
+        </summary>
+        <div class="space-y-4 border-t border-olive-border p-4">
+          <p class="text-sm">{{ copy().deleteText }}</p>
+          <button type="button" class="rounded-md border border-red-300 px-4 py-2 text-sm font-semibold text-red-800
+            hover:bg-red-50 disabled:opacity-50" [disabled]="busy()" (click)="deleteAccount()">{{ copy().delete }}</button>
+          <form class="space-y-2" (ngSubmit)="completeDeletion()">
+            <label class="block text-sm font-medium">
+              {{ copy().deleteLink }}
+              <input class="field mt-1" name="deletionLink" type="url" maxlength="2048" autocomplete="off"
+                [ngModel]="deletionLink()" (ngModelChange)="deletionLink.set($event)" />
+            </label>
+            <button type="submit" class="rounded-md bg-red-800 px-4 py-2 text-sm font-semibold text-white
+              hover:bg-red-900 disabled:opacity-50" [disabled]="busy() || !deletionLink().trim()">
+              {{ copy().deleteConfirm }}
+            </button>
+          </form>
+        </div>
+      </details>
+    } @else {
+      <section class="page-card space-y-4 p-5 sm:p-6">
+        <h2 class="text-xl font-semibold">{{ copy()[modeTitle()] }}</h2>
+        <form class="space-y-4" (ngSubmit)="authForm.valid && submit()" #authForm="ngForm">
+          @if (form() === 'signUp') {
+            <label class="block text-sm font-medium">
+              {{ copy().name }}
+              <input class="field mt-1" name="name" autocomplete="name" required maxlength="80"
+                [ngModel]="name()" (ngModelChange)="name.set($event)" />
+            </label>
+          }
+          @if (form() !== 'reset') {
+            <label class="block text-sm font-medium">
+              {{ copy().email }}
+              <input class="field mt-1" name="email" type="email" autocomplete="email" email required maxlength="254"
+                [ngModel]="email()" (ngModelChange)="email.set($event)" />
+            </label>
+          }
+          @if (form() === 'signIn' || form() === 'signUp' || form() === 'reset') {
+            <label class="block text-sm font-medium">
+              {{ form() === 'reset' ? copy().newPassword : copy().password }}
+              <input class="field mt-1" name="password" type="password" required [minlength]="form() === 'signIn' ? 1 : 12"
+                maxlength="128" [autocomplete]="form() === 'signIn' ? 'current-password' : 'new-password'"
+                [attr.aria-describedby]="form() === 'signIn' ? null : 'password-requirement'"
+                [ngModel]="password()" (ngModelChange)="password.set($event)" />
+            </label>
+            @if (form() !== 'signIn') {
+              <p id="password-requirement" class="text-sm">{{ copy().passwordHint }}</p>
+            }
+          }
+          <button type="submit" class="btn-primary disabled:opacity-50" [disabled]="busy() || authForm.invalid">{{ copy()[modeTitle()] }}</button>
+        </form>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          @if (form() === 'signIn') {
+            <button type="button" class="underline" [disabled]="busy()" (click)="setForm('signUp')">{{ copy().signUp }}</button>
+            <button type="button" class="underline" [disabled]="busy()" (click)="setForm('forgot')">{{ copy().forgot }}</button>
+            <button type="button" class="underline" [disabled]="busy()" (click)="setForm('resend')">{{ copy().resend }}</button>
+          } @else {
+            <button type="button" class="underline" [disabled]="busy()" (click)="setForm('signIn')">{{ copy().back }}</button>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

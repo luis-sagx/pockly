@@ -1,0 +1,37 @@
+{
+  "name": "pockly-flow",
+  "deploy": {
+    "install": "npx --yes pnpm@10.28.0 install --frozen-lockfile",
+    "build": "npx --yes pnpm@10.28.0 --dir packages/shared run build && npx --yes pnpm@10.28.0 --dir productivity run build && node productivity/scripts/amplify-flow.mjs build",
+    "output_directory": "productivity/dist/productivity/browser"
+  },
+  "backend": {
+    "database": {
+      "maxBackendCapacityUnits": 1,
+      "backupRetentionDays": 1
+    },
+    "auth": {
+      "appName": "Pockly Flow",
+      "emailAndPassword": {
+        "enabled": true,
+        "requireEmailVerification": true,
+        "minPasswordLength": 12
+      },
+      "user": {
+        "deleteUser": {
+          "enabled": true,
+          "deleteTokenExpiresIn": 3600
+        }
+      },
+      "session": {
+        "expiresIn": 604800,
+        "updateAge": 86400,
+        "freshAge": 3600
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}

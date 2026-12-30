@@ -1,0 +1,54 @@
+<div class="flex flex-col gap-6 p-4 sm:p-6">
+  <div>
+    <h2 class="text-3xl font-bold tracking-tight text-olive-deep font-display">
+      {{ t().uppercaseAndLowercaseConverter }}
+    </h2>
+    <p class="mt-1 text-sm text-olive-ink/70">
+      {{ t().convertTextToUppercase }}
+    </p>
+  </div>
+  <app-input-box
+    [value]="inputText"
+    (valueChange)="inputText = $event"
+    [rows]="5"
+    [placeholder]="t().enterTextHereToConvert"
+    inputClass="w-full p-4 text-olive-deep placeholder:text-olive-placeholder bg-olive-cream border resize-none border-olive-light rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+  />
+  @if (hasError) {
+    <p class="flex items-center gap-2 text-sm font-semibold text-red-600">
+      <fa-icon [icon]="faExclamationTriangle"></fa-icon> {{ t().pleaseEnterValidText }}
+    </p>
+  }
+  <div class="flex flex-wrap gap-2">
+    <button
+      (click)="toUpper()"
+      class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white transition bg-olive-deep rounded-lg hover:opacity-80"
+    >
+      <fa-icon [icon]="faArrowUpAZ"></fa-icon> {{ t().uppercase }}
+    </button>
+    <button
+      (click)="toLower()"
+      class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white transition bg-olive-deep rounded-lg hover:opacity-80"
+    >
+      <fa-icon [icon]="faArrowDownAZ"></fa-icon> {{ t().lowercase }}
+    </button>
+    <button
+      (click)="toCapital()"
+      class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white transition bg-olive-deep rounded-lg hover:opacity-80"
+    >
+      <fa-icon [icon]="faA"></fa-icon> {{ t().capitalize }}
+    </button>
+    <button
+      (click)="clear()"
+      class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-olive-ink transition bg-olive-lightSage rounded-lg hover:bg-olive-cream hover:text-posthog-orange"
+    >
+      <fa-icon [icon]="faTrash"></fa-icon> {{ t().clear }}
+    </button>
+  </div>
+  <div class="flex flex-col gap-2">
+    <h3 class="text-sm font-bold text-olive-deep font-display">{{ t().result }}</h3>
+    <app-output-box [text]="outputText" />
+  </div>
+</div>
+
+<app-tool-content [content]="content()" />

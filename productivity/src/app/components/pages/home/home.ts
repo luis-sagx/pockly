@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faTableColumns, faFire, faNoteSticky, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faTableColumns, faFire, faNoteSticky, faWandMagicSparkles, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { LanguageService } from '@pockly/shared';
 import type { Translations } from '../../../translations';
 
@@ -16,8 +16,9 @@ export class Home {
   readonly tools: Tool[] = [
     { id: 'board', labelKey: 'board', descKey: 'boardDesc', category: 'daily', path: '/board', icon: faTableColumns },
     { id: 'habits', labelKey: 'habits', descKey: 'habitsDesc', category: 'routines', path: '/habits', icon: faFire },
+    { id: 'automations', labelKey: 'navAutomations', descKey: 'automationDesc', category: 'automation', path: '/automations', icon: faWandMagicSparkles },
     { id: 'scratchpad', labelKey: 'scratchpad', descKey: 'scratchpadDesc', category: 'capture', path: '/scratchpad', icon: faNoteSticky },
   ];
   readonly filteredTools = computed(() => this.filter() === 'all' ? this.tools : this.tools.filter((tool) => tool.category === this.filter()));
-  navigate(path: string): void { this.router.navigate([path]); }
+  navigate(path: string): void { void this.router.navigate([this.languageService.language() === 'es' ? '/es' + path : path]); }
 }

@@ -44,22 +44,22 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
     links: [
       {
         label: 'Text Case',
-        url: 'https://text.pockly.uk/text-case',
+        url: '/text/text-case',
         description: 'Convert between UPPER, lower, Title, Sentence and more',
       },
       {
         label: 'Word Counter',
-        url: 'https://text.pockly.uk/word-count',
+        url: '/text/word-count',
         description: 'Count words, characters, sentences and paragraphs',
       },
       {
         label: 'Diff Checker',
-        url: 'https://text.pockly.uk/diff-checker',
+        url: '/text/diff-checker',
         description: 'Compare two blocks of text side by side',
       },
       {
         label: 'Password Generator',
-        url: 'https://text.pockly.uk/password-generator',
+        url: '/text/password-generator',
         description: 'Create strong, customisable passwords',
       },
     ],

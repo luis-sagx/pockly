@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { POCKLY_TRANSLATIONS } from '@pockly/shared';
+import { POCKLY_SEO_CONFIG, POCKLY_TRANSLATIONS } from '@pockly/shared';
+import { provideRouter } from '@angular/router';
 
 import { TextImage } from './text-image';
 
@@ -10,7 +11,11 @@ describe('TextImage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TextImage],
-      providers: [{ provide: POCKLY_TRANSLATIONS, useValue: {} }],
+      providers: [
+        provideRouter([]),
+        { provide: POCKLY_SEO_CONFIG, useValue: { baseUrl: '', ogImage: '', pageConfigs: {} } },
+        { provide: POCKLY_TRANSLATIONS, useValue: { en: {}, es: {} } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TextImage);

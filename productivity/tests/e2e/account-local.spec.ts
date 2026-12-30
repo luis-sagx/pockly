@@ -69,6 +69,9 @@ test.describe('Amplify Gen 3 local accounts', () => {
     const password = 'Local-only-' + randomUUID();
     const newPassword = 'Local-only-' + randomUUID();
     const signIn = page.getByRole('button', { name: 'Sign in', exact: true });
+    const signOut = page.locator('header').getByRole('button', { name: 'Sign out', exact: true });
+    const requestDeletion = page.getByRole('button', { name: 'Send account deletion link', exact: true });
+    const deletionInput = page.getByLabel('Confirmation link from your email');
     const profile = page.getByRole('heading', { name: 'Profile', exact: true });
 
     await page.goto(accountUrl);
@@ -87,6 +90,9 @@ test.describe('Amplify Gen 3 local accounts', () => {
       await signIn.click();
     }
     await expect(profile).toBeVisible();
+    await expect(signOut).toBeVisible();
+    await expect(requestDeletion).toBeHidden();
+    await expect(deletionInput).toBeHidden();
     await page.getByLabel('Display name').fill('Verified profile');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('Saved.');
@@ -95,7 +101,7 @@ test.describe('Amplify Gen 3 local accounts', () => {
     await page.getByRole('button', { name: 'Sync workflows and history', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('Workflows and history are in sync.');
 
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await signOut.click();
     await page.getByRole('button', { name: 'Forgot your password?', exact: true }).click();
     await fillPrivate(page.getByLabel('Email address'), email);
     await page.getByRole('button', { name: 'Forgot your password?', exact: true }).click();
@@ -110,10 +116,11 @@ test.describe('Amplify Gen 3 local accounts', () => {
     await signIn.click();
     await expect(profile).toBeVisible();
 
-    await page.getByRole('button', { name: 'Send account deletion link', exact: true }).click();
+    await page.locator('summary').filter({ hasText: 'Delete account' }).press('Enter');
+    await requestDeletion.click();
     await expect(page.getByRole('status')).toContainText('confirm deletion');
     await fillPrivate(
-      page.getByLabel('Confirmation link from your email'),
+      deletionInput,
       await findMailLink(request, mailpit, backend, email, '/auth/delete-user/callback'),
     );
     await page.getByRole('button', { name: 'Confirm account deletion', exact: true }).click();

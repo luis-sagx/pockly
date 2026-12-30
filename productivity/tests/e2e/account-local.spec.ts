@@ -46,20 +46,13 @@ async function findMailLink(
 
 async function fillPrivate(input: Locator, value: string): Promise<void> {
   await expect(input).toBeVisible();
-  await input.evaluate((element, text) => {
-    (element as HTMLInputElement).value = text;
-    element.dispatchEvent(new Event('input', { bubbles: true }));
-  }, value);
+  await input.fill(value);
 }
 
 async function followPrivateLink(page: Page, link: string, accountUrl: string): Promise<void> {
-  await Promise.all([
-    page.waitForEvent('framenavigated', (frame) => {
-      const url = new URL(frame.url());
-      return frame === page.mainFrame() && url.origin + url.pathname === accountUrl;
-    }),
-    page.evaluate((href) => { location.href = href; }, link),
-  ]);
+  await page.goto('about:blank');
+  await page.evaluate((href) => { location.assign(href); }, link);
+  await page.waitForURL((url) => url.origin + url.pathname === accountUrl, { timeout: 8000 });
 }
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });

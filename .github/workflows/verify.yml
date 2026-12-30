@@ -24,8 +24,9 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-        working-directory: ${{ matrix.app }}
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
       - run: pnpm build
         working-directory: packages/shared
       - run: pnpm test --watch=false
@@ -34,7 +35,8 @@ jobs:
         working-directory: ${{ matrix.app }}
 
   flow-integration:
-    runs-on: ubuntu-latest
+    # Playwright 1.59 does not provide Chromium dependencies for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +46,9 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-        working-directory: productivity
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
       - run: pnpm build
         working-directory: packages/shared
       - run: node --test tests/backend/postgres.test.mjs

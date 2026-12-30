@@ -219,23 +219,18 @@
       </details>
     </div>
     <div class="mx-auto w-full max-w-4xl">
-      <section
-        class="min-w-0 border-b border-olive-border py-6 last:border-0"
-        aria-labelledby="automations-builder"
+      <details
+        #configuration
+        class="min-w-0 rounded-md border border-olive-border px-4 open:pb-4"
+        [open]="configurationOpen()"
+        (toggle)="configurationOpen.set(configuration.open)"
       >
-        <h2
-          #editorHeading
-          tabindex="-1"
-          id="automations-builder"
-          class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+        <summary
+          #configurationSummary
+          class="cursor-pointer py-3 text-sm font-semibold text-olive-deep"
         >
-          <span
-            class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
-            aria-hidden="true"
-            >1</span
-          >
           {{ copy().setup }}
-        </h2>
+        </summary>
         <p class="mt-1 text-sm">{{ copy().setupHelp }}</p>
         <div class="mt-4 grid gap-3 sm:grid-cols-2">
           <label class="control"
@@ -390,7 +385,7 @@
         >
           {{ copy().save }}
         </button>
-      </section>
+      </details>
 
       <section
         class="min-w-0 border-b border-olive-border py-6 last:border-0 space-y-4"
@@ -398,14 +393,11 @@
       >
         <div>
           <h2
+            #runHeading
             id="automations-run"
-            class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+            tabindex="-1"
+            class="text-xl font-bold text-olive-deep"
           >
-            <span
-              class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
-              aria-hidden="true"
-              >2</span
-            >
             {{ copy().inputData }}
           </h2>
           <p class="text-sm">{{ copy().privateInput }}</p>
@@ -520,13 +512,8 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2
               id="automations-results"
-              class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+              class="text-xl font-bold text-olive-deep"
             >
-              <span
-                class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
-                aria-hidden="true"
-                >3</span
-              >
               {{ copy().result }}
             </h2>
             <div class="flex flex-wrap gap-2">

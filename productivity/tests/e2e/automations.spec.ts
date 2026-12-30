@@ -10,18 +10,43 @@ test('saves a workflow locally and runs it without a connection', async ({ page,
   await page.goto('/automations');
   await expect(page.getByRole('heading', { name: 'Pockly Automations' })).toBeVisible();
   await page.getByRole('button', { name: 'Trim and lowercase text', exact: true }).click();
-  await page.getByLabel('Workflow name').fill('Clean release notes');
+  const name = page.getByLabel('Workflow name');
+  const configuration = page.getByText('Edit configuration', { exact: true });
+  await expect(name).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Run workflow' })).toBeFocused();
+  await configuration.click();
+  await name.fill('Clean release notes');
   await page.getByRole('button', { name: 'Save workflow' }).click();
   await expect(page.getByRole('status')).toHaveText('Workflow saved.');
 
   await page.reload();
   await page.getByRole('button', { name: 'Clean release notes' }).click();
-  await expect(page.getByLabel('Workflow name')).toHaveValue('Clean release notes');
+  await expect(name).toBeHidden();
+  await configuration.click();
+  await expect(name).toHaveValue('Clean release notes');
+  await configuration.click();
+  await expect(name).toBeHidden();
   await context.setOffline(true);
   await page.getByLabel('Paste input').fill('  READY TO SHIP  ');
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   await page.getByText('Preview result').click();
   await expect(page.locator('pre')).toHaveText('ready to ship');
+});
+
+test('opens the configuration for a blank workflow and remembers when it is collapsed', async ({ page }) => {
+  await page.goto('/automations');
+  await page.getByRole('button', { name: 'Start from scratch' }).click();
+  const configuration = page.getByText('Edit configuration', { exact: true });
+  const name = page.getByLabel('Workflow name');
+  await expect(name).toBeVisible();
+  await expect(configuration).toBeFocused();
+  await configuration.press('Enter');
+  await expect(name).toBeHidden();
+  await page.getByRole('button', { name: 'Back to workflows' }).click();
+  await page.getByRole('button', { name: 'Continue editing' }).click();
+  await expect(name).toBeHidden();
+  await configuration.press('Space');
+  await expect(name).toBeVisible();
 });
 
 test('reports one invalid JSON file and exports the successful item', async ({ page }) => {

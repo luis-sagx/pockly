@@ -4,6 +4,7 @@ Keep Automations inside Flow and improve the desktop and mobile builder in Engli
 
 - [x] UX1 — Implemented starting choices, editor hierarchy, actionable empty and disabled states, and responsive styling. Delegated direct: template, styles, state and bilingual copy.
 - [x] UX2 — Flow unit tests 21/21, existing Automations browser tests 4/4 with local Chrome, production build generated 18 routes. Reviewed Spanish browser captures at 1440 px and 390 px, corrected mobile title wrapping and recaptured. Build retains existing ZIP dependency warnings.
+- [x] UX3 — Prepared workflows focus execution with configuration collapsed. Blank workflows open configuration. Preserved native keyboard access and disclosure state on resume. Delegated direct: component state, template, bilingual copy, and browser coverage. Production build generated 18 routes. All 5 Automations browser scenarios passed against the local static build after retrying with a working server. Checked the Spanish layout at 1440 px and 390 px.
 
 TDD off (existing Flow task record). Browser runner: Playwright in `productivity/`. Delivery strategy: single PR consistent with the current feature branch; no remote delivery requested. Forecast about 400 authored lines. Engram mirror pending: local Engram database is read only from this runtime.
 

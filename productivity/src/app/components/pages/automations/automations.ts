@@ -40,7 +40,8 @@ export class Automations {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly libraryHeading = viewChild<ElementRef<HTMLElement>>('libraryHeading');
-  private readonly editorHeading = viewChild<ElementRef<HTMLElement>>('editorHeading');
+  private readonly configurationSummary = viewChild<ElementRef<HTMLElement>>('configurationSummary');
+  private readonly runHeading = viewChild<ElementRef<HTMLElement>>('runHeading');
   private readonly browserReady = signal(false);
   private activeRun: AbortController | null = null;
   private lastRun: BatchSnapshot | null = null;
@@ -63,6 +64,7 @@ export class Automations {
   protected readonly history = signal<RunMetadata[]>([]);
   protected readonly selectedId = signal<string | null>(null);
   protected readonly editorOpen = signal(false);
+  protected readonly configurationOpen = signal(false);
   protected readonly canResume = signal(false);
   protected readonly draft = signal<Draft>({ name: '', input: 'text', steps: [] });
   protected readonly chosenTool = signal('');
@@ -203,13 +205,17 @@ export class Automations {
     this.draft.set({ ...workflow, steps: workflow.steps.map((step) => ({ ...step, key: ++this.draftSequence })) });
     this.chosenTool.set('');
     this.notice.set(null);
+    this.configurationOpen.set(workflow.steps.length === 0);
     this.showEditor();
   }
 
   protected showEditor(): void {
     this.editorOpen.set(true);
     this.canResume.set(true);
-    afterNextRender(() => this.editorHeading()?.nativeElement.focus(), { injector: this.injector });
+    afterNextRender(() => {
+      const target = this.configurationOpen() ? this.configurationSummary() : this.runHeading();
+      target?.nativeElement.focus();
+    }, { injector: this.injector });
   }
 
   protected showLibrary(): void {
@@ -469,6 +475,7 @@ export class Automations {
     this.chosenTool.set('');
     this.notice.set(null);
     this.editorOpen.set(false);
+    this.configurationOpen.set(false);
     this.canResume.set(false);
   }
 

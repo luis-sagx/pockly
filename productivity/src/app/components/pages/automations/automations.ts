@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '@pockly/shared';
@@ -38,6 +38,9 @@ export class Automations {
   private readonly cloud = inject(AutomationCloudService);
   private readonly workflowSync = inject(WorkflowSyncService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly libraryHeading = viewChild<ElementRef<HTMLElement>>('libraryHeading');
+  private readonly editorHeading = viewChild<ElementRef<HTMLElement>>('editorHeading');
   private readonly browserReady = signal(false);
   private activeRun: AbortController | null = null;
   private lastRun: BatchSnapshot | null = null;
@@ -59,6 +62,8 @@ export class Automations {
   protected readonly workflows = signal<SavedWorkflow[]>([]);
   protected readonly history = signal<RunMetadata[]>([]);
   protected readonly selectedId = signal<string | null>(null);
+  protected readonly editorOpen = signal(false);
+  protected readonly canResume = signal(false);
   protected readonly draft = signal<Draft>({ name: '', input: 'text', steps: [] });
   protected readonly chosenTool = signal('');
   protected readonly maxSteps = MAX_WORKFLOW_STEPS;
@@ -198,6 +203,18 @@ export class Automations {
     this.draft.set({ ...workflow, steps: workflow.steps.map((step) => ({ ...step, key: ++this.draftSequence })) });
     this.chosenTool.set('');
     this.notice.set(null);
+    this.showEditor();
+  }
+
+  protected showEditor(): void {
+    this.editorOpen.set(true);
+    this.canResume.set(true);
+    afterNextRender(() => this.editorHeading()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected showLibrary(): void {
+    this.editorOpen.set(false);
+    afterNextRender(() => this.libraryHeading()?.nativeElement.focus(), { injector: this.injector });
   }
 
   protected duplicate(workflow: Workflow): void {
@@ -447,7 +464,12 @@ export class Automations {
     this.history.set([]);
     this.results.set([]);
     this.resultName.set('');
-    this.createWorkflow();
+    this.selectedId.set(null);
+    this.draft.set({ name: '', input: 'text', steps: [] });
+    this.chosenTool.set('');
+    this.notice.set(null);
+    this.editorOpen.set(false);
+    this.canResume.set(false);
   }
 
   private current(scope: string): boolean {

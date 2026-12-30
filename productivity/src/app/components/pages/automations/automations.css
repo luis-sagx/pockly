@@ -1,8 +1,50 @@
-.heading { @apply text-xl font-bold text-olive-deep; }
-.control { @apply block min-w-0 text-sm font-semibold; }
-.control .field { @apply mt-1 font-normal; }
-.workflow-name { @apply block text-left font-semibold text-olive-deep break-all hover:underline; }
-.workflow-name[aria-current='true'] { @apply underline; }
-.underlined { @apply underline underline-offset-2 text-olive-deep; }
-button:disabled { @apply opacity-50 cursor-not-allowed; }
-button:focus-visible, a:focus-visible, summary:focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-600; }
+.template-button {
+  @apply flex w-full items-center justify-between gap-4 px-3 py-3 text-left text-olive-deep hover:bg-olive-cream sm:px-4;
+}
+
+.template-button:focus-visible {
+  outline-offset: -2px;
+}
+
+.template-button:hover svg {
+  color: #a83908;
+}
+
+.editor-options[open] {
+  @apply basis-full;
+}
+
+.control {
+  @apply block min-w-0 text-sm font-semibold;
+}
+
+.control .field {
+  @apply mt-1 min-h-10 font-normal;
+}
+
+.control .field::placeholder {
+  color: #65675e;
+}
+
+.file-control {
+  @apply inline-flex cursor-pointer;
+}
+
+.file-control:focus-within {
+  @apply rounded-md outline outline-2 outline-offset-2 outline-blue-600;
+}
+
+.workflow-name[aria-current='true'] {
+  @apply underline;
+}
+
+button:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+h2:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-blue-600;
+}

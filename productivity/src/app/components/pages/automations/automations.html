@@ -1,261 +1,594 @@
-<header class="flex flex-wrap items-end justify-between gap-4 mb-8">
-  <div>
-    <h1 class="text-3xl font-extrabold text-olive-deep sm:text-4xl">{{ copy().title }}</h1>
-    <p class="mt-2 text-olive-ink">{{ copy().introduction }}</p>
-  </div>
-  <div class="flex flex-wrap items-center gap-2 text-sm">
-    <a class="btn-secondary" [routerLink]="accountPath()">{{ copy().account }}</a>
-    @if (scope() !== guestScope) {
-      <button type="button" class="btn-secondary" [disabled]="syncing()" (click)="sync()">
-        {{ syncing() ? copy().syncing : copy().sync }}
-      </button>
-    }
-  </div>
-</header>
-
-@if (notice(); as message) {
-  <p class="mb-4 rounded-md border p-3 text-sm"
-    [class]="message.error ? 'border-red-300 bg-red-50 text-red-900' : 'border-olive-border bg-olive-lightSage'"
-    role="status">{{ copy()[message.key] }}</p>
-}
-
-<div class="grid gap-6 xl:grid-cols-[18rem_minmax(0,1fr)]">
-  <aside class="min-w-0 space-y-4">
-    <section class="page-card p-4" aria-labelledby="automations-library">
-      <h2 id="automations-library" class="text-lg font-bold text-olive-deep">{{ copy().workflows }}</h2>
-      @if (scope() === guestScope) {
-        <p class="text-sm text-olive-ink">{{ copy().guest }}</p>
+<div class="mx-auto w-full max-w-6xl text-olive-ink">
+  <header class="mb-6 flex flex-wrap items-start justify-between gap-4 sm:mb-8">
+    <div>
+      <h1
+        class="mb-2 text-3xl font-extrabold leading-tight tracking-tight text-olive-deep sm:text-4xl"
+      >
+        {{ copy().title }}
+      </h1>
+      <p>{{ copy().introduction }}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      @if (scope() !== guestScope) {
+        <button type="button" class="btn-secondary" [disabled]="syncing()" (click)="sync()">
+          {{ syncing() ? copy().syncing : copy().sync }}
+        </button>
       }
-      <button type="button" class="btn-secondary my-3" (click)="createWorkflow()">{{ copy().newWorkflow }}</button>
-      <ul class="divide-y divide-olive-border">
-        @for (row of workflows(); track row.id) {
-          <li class="py-2">
-            <button type="button" class="workflow-name" [attr.aria-current]="selectedId() === row.id ? 'true' : null"
-              (click)="openWorkflow(row.workflow, row.id)">{{ row.workflow.name }}</button>
-            <div class="flex flex-wrap gap-3 text-sm">
-              <button type="button" class="underlined" (click)="duplicate(row.workflow)">{{ copy().duplicate }}</button>
-              <button type="button" class="underlined" [disabled]="writing()" (click)="delete(row)">{{ copy().deleteWorkflow }}</button>
-            </div>
-          </li>
-        } @empty {
-          <li class="text-sm text-olive-ink">{{ copy().noWorkflows }}</li>
-        }
-      </ul>
-    </section>
-    <section class="page-card p-4" aria-labelledby="automations-templates">
-      <h2 id="automations-templates" class="text-lg font-bold text-olive-deep">{{ copy().templates }}</h2>
-      <ul class="mt-2 divide-y divide-olive-border">
-        @for (template of templates; track template.id) {
-          <li class="py-2">
-            <p class="text-xs font-semibold text-olive-ink">{{ template.category[locale()] }}</p>
-            <button type="button" class="workflow-name" (click)="useTemplate(template)">
-              {{ template.name[locale()] }}
-            </button>
-          </li>
-        }
-      </ul>
-    </section>
-    <section class="page-card p-4" aria-labelledby="automations-history">
-      <h2 id="automations-history" class="text-lg font-bold text-olive-deep">{{ copy().history }}</h2>
-      <p class="text-sm">{{ copy().localHistory }}</p>
-      <ul class="mt-2 space-y-2 text-sm">
-        @for (run of history().slice(0, 6); track run.id) {
-          <li>
-            <time [attr.datetime]="run.finishedAt">{{ runDate().format(dateMillis(run.finishedAt)) }}</time>
-            <p>{{ run.succeeded }}/{{ run.files }} {{ copy().succeeded }}</p>
-          </li>
-        } @empty {
-          <li>{{ copy().noHistory }}</li>
-        }
-      </ul>
-    </section>
-  </aside>
+      <a class="text-olive-deep underline underline-offset-2" [routerLink]="accountPath()">{{
+        copy().account
+      }}</a>
+    </div>
+  </header>
 
-  <div class="min-w-0 space-y-5">
-    <section class="page-card p-4 sm:p-6" aria-labelledby="automations-builder">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <h2 id="automations-builder" class="heading">{{ copy().builder }}</h2>
-        <div class="flex flex-wrap gap-2">
-          <input #workflowFile type="file" accept=".json,application/json" hidden
-            (change)="importWorkflow(workflowFile)" />
-          <button type="button" class="btn-secondary" (click)="workflowFile.click()">{{ copy().importWorkflow }}</button>
-          <button type="button" class="btn-secondary" [disabled]="!workflow()" (click)="exportWorkflow()">{{ copy().exportWorkflow }}</button>
-        </div>
-      </div>
-      <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <label class="control">{{ copy().name }}
-          <input class="field" [ngModel]="draft().name" (ngModelChange)="setName($event)"
-            [placeholder]="copy().untitled" maxlength="100" />
-        </label>
-        <label class="control">{{ copy().input }}
-          <select class="field" [ngModel]="draft().input" (ngModelChange)="setInput($event)">
-            @for (kind of inputs; track kind) { <option [value]="kind">{{ copy()[kind] }}</option> }
-          </select>
-        </label>
-      </div>
+  <input
+    #workflowFile
+    type="file"
+    accept=".json,application/json"
+    hidden
+    (change)="importWorkflow(workflowFile)"
+  />
 
-      <h3 class="mt-6 mb-2 font-semibold">{{ copy().steps }}</h3>
-      <ol class="space-y-3">
-        @for (step of draft().steps; track step.key; let index = $index) {
-          <li class="rounded-md border border-olive-border bg-olive-cream/40 p-3"
-            [class.border-red-500]="firstIncompatibleStep() === index">
-            @if (tools.get(step.tool); as tool) {
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-semibold">{{ index + 1 }}. {{ tool.label[locale()] }}</span>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" class="btn-secondary" [disabled]="index === 0"
-                    [attr.aria-label]="copy().moveUp + ' ' + tool.label[locale()]" (click)="move(index, -1)">{{ copy().moveUp }}</button>
-                  <button type="button" class="btn-secondary" [disabled]="index === draft().steps.length - 1"
-                    [attr.aria-label]="copy().moveDown + ' ' + tool.label[locale()]" (click)="move(index, 1)">{{ copy().moveDown }}</button>
-                  <button type="button" class="btn-secondary"
-                    [attr.aria-label]="copy().remove + ' ' + tool.label[locale()]" (click)="removeStep(step.key)">{{ copy().remove }}</button>
-                </div>
+  @if (notice(); as message) {
+    <p
+      class="mb-4 rounded-md border p-3 text-sm"
+      [class]="
+        message.error
+          ? 'border-red-300 bg-red-50 text-red-900'
+          : 'border-olive-border bg-olive-lightSage'
+      "
+      role="status"
+    >
+      {{ copy()[message.key] }}
+    </p>
+  }
+  @if (!editorOpen()) {
+    <div
+      class="grid items-center gap-4 rounded-md border border-olive-border bg-olive-cream p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]"
+    >
+      <div>
+        <h2
+          #libraryHeading
+          tabindex="-1"
+          class="mb-1 text-2xl font-bold leading-tight tracking-tight text-olive-deep"
+        >
+          {{ copy().startTitle }}
+        </h2>
+        <p>{{ copy().startHelp }}</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        @if (canResume()) {
+          <button type="button" class="btn-primary" (click)="showEditor()">
+            {{ copy().resumeDraft }}
+          </button>
+        }
+        <button
+          type="button"
+          [class]="canResume() ? 'btn-secondary' : 'btn-primary'"
+          (click)="createWorkflow()"
+        >
+          {{ copy().startBlank }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="workflowFile.click()">
+          {{ copy().importWorkflow }}
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid items-start gap-7 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <section aria-labelledby="automations-templates">
+        <h2
+          id="automations-templates"
+          class="flex items-center gap-2 text-xl font-bold text-olive-deep mb-3"
+        >
+          {{ copy().templates }}
+        </h2>
+        <ul class="border-y border-olive-border divide-y divide-olive-border">
+          @for (template of templates; track template.id) {
+            <li>
+              <button
+                type="button"
+                class="template-button"
+                [attr.aria-label]="template.name[locale()]"
+                (click)="useTemplate(template)"
+              >
+                <span class="min-w-0">
+                  <span class="block text-sm text-olive-ink">{{
+                    template.category[locale()]
+                  }}</span>
+                  <span class="block break-words text-base font-semibold sm:text-lg">{{
+                    template.name[locale()]
+                  }}</span>
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-5 shrink-0"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <aside
+        class="min-w-0 rounded-md bg-olive-cream/70 p-4 sm:p-5"
+        aria-labelledby="automations-library"
+      >
+        <h2
+          id="automations-library"
+          class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+        >
+          {{ copy().workflows }}
+        </h2>
+        @if (scope() === guestScope) {
+          <p class="mb-2 text-sm text-olive-ink">{{ copy().guest }}</p>
+        }
+        <ul class="divide-y divide-olive-border">
+          @for (row of workflows(); track row.id) {
+            <li class="py-2">
+              <button
+                type="button"
+                class="workflow-name block break-words text-left font-semibold text-olive-deep hover:underline"
+                [attr.aria-current]="selectedId() === row.id ? 'true' : null"
+                (click)="openWorkflow(row.workflow, row.id)"
+              >
+                {{ row.workflow.name }}
+              </button>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <button
+                  type="button"
+                  class="text-olive-deep underline underline-offset-2"
+                  (click)="duplicate(row.workflow)"
+                >
+                  {{ copy().duplicate }}
+                </button>
+                <button
+                  type="button"
+                  class="text-olive-deep underline underline-offset-2"
+                  [disabled]="writing()"
+                  (click)="delete(row)"
+                >
+                  {{ copy().deleteWorkflow }}
+                </button>
               </div>
-              @if (tool.parameters.length) {
-                <div class="mt-2 grid gap-2 sm:grid-cols-2">
-                  @for (param of tool.parameters; track param.name) {
-                    <label class="control">{{ param.label[locale()] }}
-                      @switch (param.kind) {
-                        @case ('number') {
-                          <input type="number" class="field" [min]="param.min" [max]="param.max"
-                            [ngModel]="step.parameters[param.name]"
-                            (ngModelChange)="setParameter(step.key, param.name, $event)" />
-                        }
-                        @case ('boolean') {
-                          <input type="checkbox" [ngModel]="step.parameters[param.name]"
-                            (ngModelChange)="setParameter(step.key, param.name, $event)" />
-                        }
-                        @case ('choice') {
-                          <select class="field" [ngModel]="step.parameters[param.name]"
-                            (ngModelChange)="setParameter(step.key, param.name, $event)">
-                            @for (option of param.options; track option.value) {
-                              <option [value]="option.value">{{ option.label[locale()] }}</option>
-                            }
-                          </select>
-                        }
-                      }
-                    </label>
-                  }
-                </div>
-              }
+            </li>
+          } @empty {
+            <li class="text-sm text-olive-ink">{{ copy().noWorkflows }}</li>
+          }
+        </ul>
+
+        <details class="mt-5 border-t border-olive-border pt-3">
+          <summary class="cursor-pointer font-semibold">
+            {{ copy().history }}
+          </summary>
+          <p class="text-sm">{{ copy().localHistory }}</p>
+          <ul class="mt-2 space-y-2 text-sm">
+            @for (run of history().slice(0, 6); track run.id) {
+              <li>
+                <time [attr.datetime]="run.finishedAt">{{
+                  runDate().format(dateMillis(run.finishedAt))
+                }}</time>
+                <p>{{ run.succeeded }}/{{ run.files }} {{ copy().succeeded }}</p>
+              </li>
+            } @empty {
+              <li>{{ copy().noHistory }}</li>
             }
-          </li>
-        } @empty {
-          <li class="text-sm text-olive-ink">{{ copy().emptySteps }}</li>
-        }
-      </ol>
-      @if (firstIncompatibleStep() >= 0) {
-        <p class="my-2 text-sm text-red-800" role="status">{{ copy().incompatible }}</p>
-      } @else if (draft().steps.length && !workflow()) {
-        <p class="my-2 text-sm text-red-800" role="status">{{ copy().invalidWorkflow }}</p>
-      }
-      @if (availableTools().length && draft().steps.length < maxSteps) {
-        <div class="mt-4 flex flex-wrap items-end gap-2">
-          <label class="control min-w-0 flex-1">{{ copy().chooseStep }}
-            <select class="field" [ngModel]="chosenTool()" (ngModelChange)="chosenTool.set($event)">
-              <option value="">—</option>
-              @for (tool of availableTools(); track tool.id) {
-                <option [value]="tool.id">{{ tool.label[locale()] }}</option>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  } @else {
+    <div
+      class="mb-5 flex flex-wrap items-start gap-x-4 gap-y-2 border-y border-olive-border bg-olive-cream/70 px-4 py-3 text-sm"
+    >
+      <button
+        type="button"
+        class="text-olive-deep underline underline-offset-2"
+        [disabled]="running()"
+        (click)="showLibrary()"
+      >
+        {{ copy().backToLibrary }}
+      </button>
+      <p class="order-last min-w-0 basis-full break-words font-semibold text-olive-deep sm:order-none sm:flex-1">
+        {{ draft().name || copy().untitled }}
+      </p>
+      <details class="editor-options">
+        <summary class="cursor-pointer font-semibold">
+          {{ copy().advanced }}
+        </summary>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <button type="button" class="btn-secondary" (click)="workflowFile.click()">
+            {{ copy().importWorkflow }}
+          </button>
+          <button
+            type="button"
+            class="btn-secondary"
+            [disabled]="!workflow()"
+            (click)="exportWorkflow()"
+          >
+            {{ copy().exportWorkflow }}
+          </button>
+        </div>
+      </details>
+    </div>
+    <div class="mx-auto w-full max-w-4xl">
+      <section
+        class="min-w-0 border-b border-olive-border py-6 last:border-0"
+        aria-labelledby="automations-builder"
+      >
+        <h2
+          #editorHeading
+          tabindex="-1"
+          id="automations-builder"
+          class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+        >
+          <span
+            class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
+            aria-hidden="true"
+            >1</span
+          >
+          {{ copy().setup }}
+        </h2>
+        <p class="mt-1 text-sm">{{ copy().setupHelp }}</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="control"
+            >{{ copy().name }}
+            <input
+              class="field"
+              [ngModel]="draft().name"
+              (ngModelChange)="setName($event)"
+              [placeholder]="copy().untitled"
+              maxlength="100"
+            />
+          </label>
+          <label class="control"
+            >{{ copy().input }}
+            <select class="field" [ngModel]="draft().input" (ngModelChange)="setInput($event)">
+              @for (kind of inputs; track kind) {
+                <option [value]="kind">{{ copy()[kind] }}</option>
               }
             </select>
           </label>
-          <button type="button" class="btn-secondary" [disabled]="!chosenTool()" (click)="addStep()">{{ copy().addStep }}</button>
         </div>
-      }
-      <button type="button" class="btn-primary mt-5" [disabled]="!workflow() || writing()" (click)="save()">{{ copy().save }}</button>
-    </section>
 
-    <section class="page-card p-4 sm:p-6 space-y-4" aria-labelledby="automations-run">
-      <div>
-        <h2 id="automations-run" class="heading">{{ copy().inputData }}</h2>
-        <p class="text-sm">{{ copy().privateInput }}</p>
-      </div>
-      @if (draft().input !== 'image') {
-        <label class="control">{{ copy().paste }}
-          <textarea class="field min-h-24 resize-y font-mono" [ngModel]="pastedInput()"
-            (ngModelChange)="pastedInput.set($event)" [placeholder]="copy().pastePlaceholder"></textarea>
-        </label>
-      }
-      <label class="control">{{ copy().inputFiles }}
-        <input #filePicker type="file" multiple class="field"
-          [accept]="draft().input === 'image' ? 'image/png,image/jpeg,image/webp' : draft().input === 'json' ? '.json,application/json' : '.txt,.md,.csv,text/*'"
-          (change)="chooseFiles(filePicker)" />
-      </label>
-      @if (files().length) {
-        <div class="text-sm">{{ copy().filesSelected }} ({{ files().length }})
-          <button type="button" class="underlined ml-2" (click)="files.set([])">{{ copy().clear }}</button>
-          <ul class="mt-1 list-disc pl-5">
-            @for (file of files(); track $index) { <li class="break-all">{{ file.name }}</li> }
-          </ul>
-        </div>
-      }
-      <details>
-        <summary class="cursor-pointer text-sm font-semibold">{{ copy().batchLimits }}</summary>
-        <div class="mt-2 grid gap-2 sm:grid-cols-2">
-          @for (limit of limitsConfig; track limit.key) {
-            <label class="control">{{ copy()[limit.key] }}
-              <input class="field" type="number" [min]="limit.min" [max]="limit.max"
-                [ngModel]="limits()[limit.key]" (ngModelChange)="setLimit(limit.key, $event)" />
-            </label>
-          }
-        </div>
-      </details>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" class="btn-primary" [disabled]="running() || !workflow() || !inputAvailable()"
-          (click)="run()">{{ copy().run }}</button>
-        @if (running()) {
-          <button type="button" class="btn-secondary" (click)="cancel()">{{ copy().cancel }}</button>
-        }
-      </div>
-      @if (running()) {
-        <div role="status">
-          <span class="text-sm">{{ copy().completed }} {{ progress().completed }}/{{ progress().total }}
-            · {{ copy().steps }} {{ progress().step }}/{{ progress().steps }}</span>
-          <progress class="block w-full" [attr.aria-label]="copy().completed"
-            [max]="progress().total" [value]="progress().completed"></progress>
-        </div>
-      }
-    </section>
-
-    <section class="page-card p-4 sm:p-6" aria-labelledby="automations-results">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="automations-results" class="heading">{{ copy().result }}</h2>
-        <div class="flex flex-wrap gap-2">
-          @if (retryAvailable()) {
-            <button type="button" class="btn-secondary" [disabled]="running()" (click)="run(true)">{{ copy().retry }}</button>
-          }
-          @if (zipAvailable()) {
-            <button type="button" class="btn-secondary" [disabled]="makingZip() || running()" (click)="downloadZip()">
-              {{ makingZip() ? copy().creatingZip : copy().zip }}
-            </button>
-          }
-        </div>
-      </div>
-      @if (resultName()) { <p class="mt-1 text-sm break-words">{{ resultName() }}</p> }
-      <ul class="mt-3 divide-y divide-olive-border">
-        @for (item of results(); track item.index) {
-          <li class="py-3">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <span class="min-w-0 break-all font-semibold">{{ item.name }}</span>
-              <span class="text-sm">{{ copy()[item.status] }}</span>
-            </div>
-            @if (item.status === 'succeeded') {
-              @let output = item.output;
-              <button type="button" class="underlined my-1 text-sm" (click)="downloadResult(item)">{{ copy().download }}</button>
-              @if (output.kind !== 'image') {
-                <details class="mt-1 text-sm">
-                  <summary class="cursor-pointer">{{ copy().preview }}</summary>
-                  <pre class="mt-2 max-h-48 overflow-auto rounded bg-olive-cream p-3" tabindex="0">{{ output.data.slice(0, 12000) }}</pre>
-                </details>
+        <h3 class="mt-6 mb-2 font-semibold">{{ copy().steps }}</h3>
+        <ol class="space-y-3">
+          @for (step of draft().steps; track step.key; let index = $index) {
+            <li
+              class="rounded-md border border-olive-border bg-olive-cream/40 p-3"
+              [class.border-red-500]="firstIncompatibleStep() === index"
+            >
+              @if (tools.get(step.tool); as tool) {
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold">{{ index + 1 }}. {{ tool.label[locale()] }}</span>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      class="btn-secondary"
+                      [disabled]="index === 0"
+                      [attr.aria-label]="copy().moveUp + ' ' + tool.label[locale()]"
+                      (click)="move(index, -1)"
+                    >
+                      {{ copy().moveUp }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-secondary"
+                      [disabled]="index === draft().steps.length - 1"
+                      [attr.aria-label]="copy().moveDown + ' ' + tool.label[locale()]"
+                      (click)="move(index, 1)"
+                    >
+                      {{ copy().moveDown }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-secondary"
+                      [attr.aria-label]="copy().remove + ' ' + tool.label[locale()]"
+                      (click)="removeStep(step.key)"
+                    >
+                      {{ copy().remove }}
+                    </button>
+                  </div>
+                </div>
+                @if (tool.parameters.length) {
+                  <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                    @for (param of tool.parameters; track param.name) {
+                      <label class="control"
+                        >{{ param.label[locale()] }}
+                        @switch (param.kind) {
+                          @case ('number') {
+                            <input
+                              type="number"
+                              class="field"
+                              [min]="param.min"
+                              [max]="param.max"
+                              [ngModel]="step.parameters[param.name]"
+                              (ngModelChange)="setParameter(step.key, param.name, $event)"
+                            />
+                          }
+                          @case ('boolean') {
+                            <input
+                              type="checkbox"
+                              [ngModel]="step.parameters[param.name]"
+                              (ngModelChange)="setParameter(step.key, param.name, $event)"
+                            />
+                          }
+                          @case ('choice') {
+                            <select
+                              class="field"
+                              [ngModel]="step.parameters[param.name]"
+                              (ngModelChange)="setParameter(step.key, param.name, $event)"
+                            >
+                              @for (option of param.options; track option.value) {
+                                <option [value]="option.value">
+                                  {{ option.label[locale()] }}
+                                </option>
+                              }
+                            </select>
+                          }
+                        }
+                      </label>
+                    }
+                  </div>
+                }
               }
-            } @else if (item.status === 'failed') {
-              <p class="text-sm text-red-800">{{ resultError(item) }}</p>
-            }
-          </li>
-        } @empty {
-          <li class="text-sm">{{ copy().noResults }}</li>
+            </li>
+          } @empty {
+            <li
+              class="rounded-md border border-dashed border-olive-border bg-olive-cream/50 p-3 text-sm"
+            >
+              {{ copy().emptyStepsHelp }}
+            </li>
+          }
+        </ol>
+        @if (firstIncompatibleStep() >= 0) {
+          <p class="my-2 text-sm text-red-800" role="status">
+            {{ copy().incompatible }}
+          </p>
+        } @else if (draft().steps.length && !workflow()) {
+          <p class="my-2 text-sm text-red-800" role="status">
+            {{ copy().invalidWorkflow }}
+          </p>
         }
-      </ul>
-    </section>
-  </div>
+        @if (availableTools().length && draft().steps.length < maxSteps) {
+          <div class="mt-4 flex flex-wrap items-end gap-2">
+            <label class="control min-w-0 flex-1"
+              >{{ copy().chooseStep }}
+              <select
+                class="field"
+                [ngModel]="chosenTool()"
+                (ngModelChange)="chosenTool.set($event)"
+              >
+                <option value="">{{ copy().stepPlaceholder }}</option>
+                @for (tool of availableTools(); track tool.id) {
+                  <option [value]="tool.id">{{ tool.label[locale()] }}</option>
+                }
+              </select>
+            </label>
+            <button
+              type="button"
+              class="btn-secondary"
+              [disabled]="!chosenTool()"
+              (click)="addStep()"
+            >
+              {{ copy().addStep }}
+            </button>
+          </div>
+        }
+        <button
+          type="button"
+          class="btn-secondary mt-5"
+          [disabled]="!workflow() || writing()"
+          (click)="save()"
+        >
+          {{ copy().save }}
+        </button>
+      </section>
+
+      <section
+        class="min-w-0 border-b border-olive-border py-6 last:border-0 space-y-4"
+        aria-labelledby="automations-run"
+      >
+        <div>
+          <h2
+            id="automations-run"
+            class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+          >
+            <span
+              class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
+              aria-hidden="true"
+              >2</span
+            >
+            {{ copy().inputData }}
+          </h2>
+          <p class="text-sm">{{ copy().privateInput }}</p>
+        </div>
+        @if (draft().input !== 'image') {
+          <label class="control"
+            >{{ copy().paste }}
+            <textarea
+              class="field min-h-24 resize-y font-mono"
+              [ngModel]="pastedInput()"
+              (ngModelChange)="pastedInput.set($event)"
+              [placeholder]="copy().pastePlaceholder"
+            ></textarea>
+          </label>
+        }
+        <label class="file-control">
+          <input
+            #filePicker
+            type="file"
+            multiple
+            class="sr-only"
+            [accept]="
+              draft().input === 'image'
+                ? 'image/png,image/jpeg,image/webp'
+                : draft().input === 'json'
+                  ? '.json,application/json'
+                  : '.txt,.md,.csv,text/*'
+            "
+            (change)="chooseFiles(filePicker)"
+          />
+          <span class="btn-secondary">{{ copy().inputFiles }}</span>
+        </label>
+        @if (files().length) {
+          <div class="text-sm">
+            {{ copy().filesSelected }} ({{ files().length }})
+            <button
+              type="button"
+              class="text-olive-deep underline underline-offset-2 ml-2"
+              (click)="files.set([])"
+            >
+              {{ copy().clear }}
+            </button>
+            <ul class="mt-1 list-disc pl-5">
+              @for (file of files(); track $index) {
+                <li class="break-words">{{ file.name }}</li>
+              }
+            </ul>
+          </div>
+        }
+        <details>
+          <summary class="cursor-pointer text-sm font-semibold">
+            {{ copy().batchLimits }}
+          </summary>
+          <div class="mt-2 grid gap-2 sm:grid-cols-2">
+            @for (limit of limitsConfig; track limit.key) {
+              <label class="control"
+                >{{ copy()[limit.key] }}
+                <input
+                  class="field"
+                  type="number"
+                  [min]="limit.min"
+                  [max]="limit.max"
+                  [ngModel]="limits()[limit.key]"
+                  (ngModelChange)="setLimit(limit.key, $event)"
+                />
+              </label>
+            }
+          </div>
+        </details>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            class="btn-primary"
+            [disabled]="running() || !workflow() || !inputAvailable()"
+            (click)="run()"
+          >
+            {{ copy().run }}
+          </button>
+          @if (running()) {
+            <button type="button" class="btn-secondary" (click)="cancel()">
+              {{ copy().cancel }}
+            </button>
+          } @else if (!workflow()) {
+            <p class="text-sm">{{ copy().runNeedsWorkflow }}</p>
+          } @else if (!inputAvailable()) {
+            <p class="text-sm">
+              {{ draft().input === 'image' ? copy().runNeedsFiles : copy().runNeedsInput }}
+            </p>
+          }
+        </div>
+        @if (running()) {
+          <div role="status">
+            <span class="text-sm"
+              >{{ copy().completed }} {{ progress().completed }}/{{ progress().total }} ·
+              {{ copy().steps }} {{ progress().step }}/{{ progress().steps }}</span
+            >
+            <progress
+              class="block w-full"
+              [attr.aria-label]="copy().completed"
+              [max]="progress().total"
+              [value]="progress().completed"
+            ></progress>
+          </div>
+        }
+      </section>
+
+      @if (results().length) {
+        <section
+          class="min-w-0 border-b border-olive-border py-6 last:border-0"
+          aria-labelledby="automations-results"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2
+              id="automations-results"
+              class="flex items-center gap-2 text-xl font-bold text-olive-deep"
+            >
+              <span
+                class="inline-grid size-7 shrink-0 place-items-center rounded-full bg-olive-lightSage text-sm font-semibold"
+                aria-hidden="true"
+                >3</span
+              >
+              {{ copy().result }}
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              @if (retryAvailable()) {
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  [disabled]="running()"
+                  (click)="run(true)"
+                >
+                  {{ copy().retry }}
+                </button>
+              }
+              @if (zipAvailable()) {
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  [disabled]="makingZip() || running()"
+                  (click)="downloadZip()"
+                >
+                  {{ makingZip() ? copy().creatingZip : copy().zip }}
+                </button>
+              }
+            </div>
+          </div>
+          @if (resultName()) {
+            <p class="mt-1 text-sm break-words">{{ resultName() }}</p>
+          }
+          <ul class="mt-3 divide-y divide-olive-border">
+            @for (item of results(); track item.index) {
+              <li class="py-3">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="min-w-0 break-words font-semibold">{{ item.name }}</span>
+                  <span class="text-sm">{{ copy()[item.status] }}</span>
+                </div>
+                @if (item.status === 'succeeded') {
+                  @let output = item.output;
+                  <button
+                    type="button"
+                    class="text-olive-deep underline underline-offset-2 my-1 text-sm"
+                    (click)="downloadResult(item)"
+                  >
+                    {{ copy().download }}
+                  </button>
+                  @if (output.kind !== 'image') {
+                    <details class="mt-1 text-sm">
+                      <summary class="cursor-pointer">{{ copy().preview }}</summary>
+                      <pre
+                        class="mt-2 max-h-48 overflow-auto rounded bg-olive-cream p-3"
+                        tabindex="0"
+                        >{{ output.data.slice(0, 12000) }}</pre
+                      >
+                    </details>
+                  }
+                } @else if (item.status === 'failed') {
+                  <p class="text-sm text-red-800">{{ resultError(item) }}</p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
 </div>

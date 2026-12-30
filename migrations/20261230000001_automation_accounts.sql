@@ -177,7 +177,7 @@ revoke all on function public.pockly_save_workflow(uuid, integer, uuid, text, te
 grant execute on function public.pockly_save_workflow(uuid, integer, uuid, text, text, jsonb, text, boolean) to authenticated;
 
 -- Keep history bounded per owner. Only aggregate counts and timings ever reach this table.
-create function private.pockly_trim_runs() returns trigger
+create or replace function private.pockly_trim_runs() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin

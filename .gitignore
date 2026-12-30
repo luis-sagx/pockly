@@ -99,3 +99,5 @@ temp/
 *.swp
 *.swo
 .atl
+
+/amplify.local.json

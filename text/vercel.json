@@ -5,6 +5,46 @@
   "outputDirectory": "dist/text/browser",
   "routes": [
     {
+      "src": "/word-count/?$",
+      "dest": "https://pockly.uk/text/word-count",
+      "status": 308
+    },
+    {
+      "src": "/text-case/?$",
+      "dest": "https://pockly.uk/text/text-case",
+      "status": 308
+    },
+    {
+      "src": "/diff-checker/?$",
+      "dest": "https://pockly.uk/text/diff-checker",
+      "status": 308
+    },
+    {
+      "src": "/password-generator/?$",
+      "dest": "https://pockly.uk/text/password-generator",
+      "status": 308
+    },
+    {
+      "src": "/es/word-count/?$",
+      "dest": "https://pockly.uk/es/text/word-count",
+      "status": 308
+    },
+    {
+      "src": "/es/text-case/?$",
+      "dest": "https://pockly.uk/es/text/text-case",
+      "status": 308
+    },
+    {
+      "src": "/es/diff-checker/?$",
+      "dest": "https://pockly.uk/es/text/diff-checker",
+      "status": 308
+    },
+    {
+      "src": "/es/password-generator/?$",
+      "dest": "https://pockly.uk/es/text/password-generator",
+      "status": 308
+    },
+    {
       "handle": "filesystem"
     },
     {

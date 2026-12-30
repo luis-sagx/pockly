@@ -27,6 +27,31 @@ const localizedRoutes: Routes = [
       import('./components/pages/terms/terms').then((m) => m.Terms),
   },
   {
+    path: 'text',
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./components/pages/text/home').then((m) => m.TextToolsHome),
+      },
+      {
+        path: 'word-count',
+        loadComponent: () => import('./components/pages/text/word-count/word-count').then((m) => m.WordCount),
+      },
+      {
+        path: 'text-case',
+        loadComponent: () => import('./components/pages/text/text-case-tool/text-case-tool').then((m) => m.TextCaseTool),
+      },
+      {
+        path: 'diff-checker',
+        loadComponent: () => import('./components/pages/text/diff-checker/diff-checker').then((m) => m.DiffChecker),
+      },
+      {
+        path: 'password-generator',
+        loadComponent: () => import('./components/pages/text/password-generator/password-generator').then((m) => m.PasswordGenerator),
+      },
+    ],
+  },
+  {
     path: '404',
     loadComponent: () =>
       import('./components/pages/not-found/not-found').then((m) => m.NotFound),

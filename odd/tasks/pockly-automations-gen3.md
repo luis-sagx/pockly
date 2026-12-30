@@ -31,4 +31,5 @@ Ship local-first linear automations and an opt-in Gen 3 account area in Flow. Ke
 - Authored changes across A1 and integration exceed the 400-line planning heuristic; the work spans independent engine, builder, SQL/backend, account, legacy removal and verification slices.
 - The local AWS CLI and Docker verification required no AWS credentials and made no remote AWS changes.
 - 2026-12-30 local recovery: user reset the disposable local data after a migration checksum mismatch. `CREATE OR REPLACE FUNCTION` fixed migration replay when Amplify retained the private schema. Verified using an isolated temporary local backend and reset. Engram mirror could not be updated from this runtime and remains pending sync.
+- Recovery fix commit: `8fc055c`.
 - Amplify’s remaining cross-host token-mode behavior requires an authorized deployed preview. No AWS app, production deploy, DNS change, or GitHub Actions run was performed. AWS deploy commands and their current cost controls are documented for a later authorized preview.

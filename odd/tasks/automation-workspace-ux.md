@@ -8,3 +8,5 @@ Keep Automations inside Flow and improve the desktop and mobile builder in Engli
 TDD off (existing Flow task record). Browser runner: Playwright in `productivity/`. Delivery strategy: single PR consistent with the current feature branch; no remote delivery requested. Forecast about 400 authored lines. Engram mirror pending: local Engram database is read only from this runtime.
 
 The template diff exceeds the forecast because the existing controls sit inside new library and editor branches. Deliver this behavior as one work unit. Next step: preview the update using the Flow project.
+
+Verified work unit: `8d5e89a`.
